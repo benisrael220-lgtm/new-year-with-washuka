@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A New Year With You, Washuka</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #2b1055, #000);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  /* Falling stars */
+  .stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(white, transparent);
+    animation: fall linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(110vh); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    padding: 60px 20px;
+    max-width: 800px;
+    margin: auto;
+    animation: fadeIn 2s ease;
+  }
+
+  h1 {
+    font-size: 2.7em;
+    margin-bottom: 10px;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #ffb3ff; }
+    to { text-shadow: 0 0 30px #ffffff; }
+  }
+
+  h2 {
+    font-weight: 300;
+    opacity: 0.9;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 15px;
+    margin: 25px 0;
+    backdrop-filter: blur(6px);
+    animation: rise 1.5s ease;
+  }
+
+  @keyframes rise {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .countdown {
+    font-size: 1.6em;
+    letter-spacing: 2px;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 14px 30px;
+    font-size: 1em;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff7ad9, #a66cff);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 122, 217, 0.6);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.9);
+  }
+
+  #promise {
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn 1.5s ease;
+  }
+
+  footer {
+    margin-top: 50px;
+    font-size: 0.9em;
+    opacity: 0.8;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Fireworks */
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 5;
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+  <h1>Happy New Year, Washuka ✨</h1>
+  <h2>A new chapter begins with you</h2>
+
+  <div class="card">
+    <p>
+      As this year ends, I want you to know how deeply cherished you are.
+      This new year, I choose love, patience, honesty, and growth — with you.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="countdown" id="countdown">Counting down…</div>
+  </div>
+
+  <div class="card">
+    <button onclick="showPromise()">💖 Read My Promise</button>
+    <div id="promise">
+      <p>
+        I promise to love you gently.<br>
+        To listen, to grow, and to choose you with intention.<br>
+        To protect your heart and walk with you through every season.<br><br>
+        This year, and every year after — I choose you.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    With all my heart,<br>
+    — Israel ❤️
+  </footer>
+</div>
+
+<script>
+/* Falling stars */
+const stars = document.getElementById("stars");
+for (let i = 0; i < 60; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.animationDuration = 2 + Math.random() * 3 + "s";
+  star.style.animationDelay = Math.random() * 5 + "s";
+  stars.appendChild(star);
+}
+
+/* Promise button */
+function showPromise() {
+  document.getElementById("promise").style.display = "block";
+}
+
+/* Fireworks */
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let fireworksActive = false;
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function drawFirework() {
+  const x = random(100, canvas.width - 100);
+  const y = random(100, canvas.height / 2);
+  const particles = 60;
+
+  for (let i = 0; i < particles; i++) {
+    const angle = (Math.PI * 2 / particles) * i;
+    const speed = random(2, 6);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(
+      x + Math.cos(angle) * speed * 25,
+      y + Math.sin(angle) * speed * 25
+    );
+    ctx.strokeStyle = `hsl(${random(0,360)},100%,60%)`;
+    ctx.stroke();
+  }
+}
+
+function fireworksLoop() {
+  if (!fireworksActive) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawFirework();
+  requestAnimationFrame(fireworksLoop);
+}
+
+/* Live Countdown */
+function updateCountdown() {
+  const now = new Date();
+  const midnight = new Date();
+  midnight.setHours(24, 0, 0, 0);
+
+  const diff = midnight - now;
+
+  if (diff <= 0) {
+    document.getElementById("countdown").innerHTML =
+      "🎆 Happy New Year, my love ✨🎆";
+    canvas.style.display = "block";
+    fireworksActive = true;
+    fireworksLoop();
+    clearInterval(timer);
+    return;
+  }
+
+  const h = Math.floor(diff / (1000 * 60 * 60));
+  const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    `${h}h ${m}m ${s}s <br> until midnight ✨`;
+}
+
+const timer = setInterval(updateCountdown, 1000);
+updateCountdown();
+
+window.addEventListener("resize", () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
